@@ -29,24 +29,28 @@ enum AppEvent {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    run().await
+}
+
+async fn run() -> Result<()> {
     // Load configuration
     let config = Config::load()?;
     
-    // Create GitHub client
-    let client = GitHubClient::new(config.github.token)?;
+    // Create GitHub client with new auth config
+    let client = GitHubClient::new(config.github.auth)?;
 
-    // Setup terminal
+    // Set up terminal
     enable_raw_mode()?;
     let mut stdout = io::stdout();
     execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
     let backend = CrosstermBackend::new(stdout);
     let mut terminal = Terminal::new(backend)?;
 
-    // Create app state
+    // Create initial app state
     let mut app = App::new();
 
-    // Create channel for async events
-    let (tx, mut rx) = mpsc::channel::<AppEvent>(32);
+    // Create channel for background tasks
+    let (tx, mut rx) = mpsc::channel(32);
 
     // Load initial repos
     app.is_loading = true;

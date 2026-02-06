@@ -28,5 +28,8 @@ chrono = { version = "0.4", features = ["serde"] }
 # Configuration
 toml = "0.8"
 
+# JWT for GitHub App authentication
+jsonwebtoken = "9.2"
+
 # Home directory detection
 dirs = "5.0"

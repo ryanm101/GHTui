@@ -9,8 +9,23 @@ pub struct Config {
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(tag = "auth_type")]
+pub enum GitHubAuth {
+    #[serde(rename = "token")]
+    PersonalAccessToken { token: String },
+    #[serde(rename = "github_app")]
+    GitHubApp {
+        app_id: u64,
+        private_key_path: String,
+        #[serde(default)]
+        installation_id: Option<u64>,
+    },
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct GitHubConfig {
-    pub token: String,
+    #[serde(flatten)]
+    pub auth: GitHubAuth,
     #[serde(default)]
     pub default_owner: Option<String>,
     #[serde(default)]

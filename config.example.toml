@@ -1,11 +1,17 @@
 # GitHub Actions TUI Configuration
 # Copy this file to config.toml and fill in your values
 
+# Option 1: Personal Access Token (Simple, works for personal use)
 [github]
-# Your GitHub Personal Access Token
-# Create one at: https://github.com/settings/tokens
-# Required scopes: repo, workflow
-token = "ghp_your_token_here"
+auth_type = "token"
+token = "your_github_pat_here"
+
+# Option 2: GitHub App (Recommended for organizations, better rate limits)
+# [github]
+# auth_type = "github_app"
+# app_id = 123456
+# private_key_path = "./github-app-private-key.pem"
+# installation_id = 789012  # Optional: omit to auto-select first installation
 
 # Optional: Default organization or user to start with
 # default_owner = "your-org"
