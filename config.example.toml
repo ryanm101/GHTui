@@ -1,0 +1,14 @@
+# GitHub Actions TUI Configuration
+# Copy this file to config.toml and fill in your values
+
+[github]
+# Your GitHub Personal Access Token
+# Create one at: https://github.com/settings/tokens
+# Required scopes: repo, workflow
+token = "ghp_your_token_here"
+
+# Optional: Default organization or user to start with
+# default_owner = "your-org"
+
+# Optional: Default repository to start with
+# default_repo = "your-repo"
